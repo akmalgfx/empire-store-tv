@@ -2310,7 +2310,7 @@ var qrcode = function() {
 }));
 
 ;
-const BUILD = "541e9acc66";
+const BUILD = "61cff9aee5";
 const FIRST = { "at": 0, "slides": [{ "adjust": {}, "badge": "New", "end": "", "id": "shelby", "items": [{ "name": "Clipper", "photo": "assets/photos/shelby-clipper.webp", "price": 349.99 }, { "name": "Trimmer", "photo": "assets/photos/shelby-trimmer.webp", "price": 326.99 }], "layers": [], "logos": ["assets/photos/cocco-white.webp", "assets/photos/shelby-white.webp"], "motion": "full", "on": true, "seconds": 10, "start": "", "tab": "Shelby Cobra", "title": "Shelby Cobra", "type": "race", "world": ["#2f6bff", "#0b36c9", "#0a2bb0", "#030d45"] }, { "adjust": {}, "brand": "BaBylissPRO", "end": "", "id": "lopro", "layers": [], "motion": "full", "on": true, "photo": "assets/photos/lopro-trimmer.webp", "photo2": "assets/photos/lopro-shaver.webp", "price": 199.99, "seconds": 10, "start": "", "tab": "Lo-Pro Deal", "title": "Lo-Pro Trimmer + Foil Shaver", "type": "shave", "was": 269.98, "world": ["#ff5b45", "#e01f2b", "#c8101f", "#5e0411"] }, { "adjust": {}, "end": "", "id": "reuzel", "items": [{ "from": true, "name": "Surf Tonic", "photo": "assets/photos/surf-tonic.webp", "price": 6.89, "size": 1, "was": null }, { "from": true, "name": "Fiber Pomade", "photo": "assets/photos/fiber-pomade.webp", "price": 9.59, "size": 0.52, "was": null }, { "from": false, "name": "Hair Tonic", "photo": "assets/photos/hair-tonic.webp", "price": 14.59, "size": 1, "was": null }, { "from": true, "name": "Grooming Tonic", "photo": "assets/photos/grooming-tonic.webp", "price": 7.49, "size": 1, "was": null }], "layers": [], "motion": "full", "on": true, "seconds": 11, "start": "", "tab": "Reuzel", "title": "Save 10% On Reuzel", "type": "shelf", "world": ["#ffd75e", "#ffb01f", "#ffb21a", "#e27a00"] }, { "adjust": {}, "brand": "BaBylissPRO", "end": "", "id": "camo", "items": [{ "name": "Clipper", "photo": "assets/photos/camo-clipper.webp" }, { "name": "Trimmer", "photo": "assets/photos/camo-trimmer.webp" }], "layers": [], "motion": "full", "on": true, "price": 99.99, "seconds": 9, "start": "", "tab": "Camo Deal", "title": "CoreFX Camo", "type": "camo", "was": 127.49, "world": ["#ff9a3d", "#f2660f", "#e4570a", "#7a2503"] }, { "adjust": {}, "end": "2027-01-01", "id": "hours", "items": [{ "date": "2026-12-31", "hours": "9 AM \u2013 6 PM", "why": "New Year\u2019s Eve" }, { "date": "2027-01-01", "hours": "Closed", "why": "New Year\u2019s Day" }], "layers": [], "motion": "full", "on": true, "seconds": 11, "start": "", "tab": "Hours", "title": "Holiday Hours", "type": "hours", "world": ["#27b583", "#0b7a56", "#046247", "#002b20"] }, { "adjust": {}, "desktop": "assets/photos/site-desktop.webp", "end": "", "id": "shop", "layers": [], "motion": "full", "on": true, "perk": "Free Shipping", "perk2": "Over $99, Canada-Wide", "phone": "assets/photos/site-phone.webp", "seconds": 9, "start": "", "tab": "Shop Online", "title": "Shop Online", "type": "shop", "url": "www.empirebarber.ca", "world": ["#dba63c", "#4a340d", "#1a130a", "#080604"] }, { "adjust": {}, "date": "2027-05-02", "end": "2027-05-02", "id": "expo", "layers": [], "motion": "full", "on": true, "place": "Big Four Roadhouse, Calgary", "qrLabel": "Tickets", "seconds": 11, "start": "", "tab": "Expo", "title": "The Empire Barber Expo", "type": "expo", "url": "https://barberexpo.ca/", "when": "Sunday, May 2", "world": ["#5a4014", "#2a1d08", "#1b140a", "#070503"] }, { "adjust": {}, "end": "", "free": "$0 a month", "id": "barberos", "items": [{ "kind": "Fade", "name": "Marcus", "time": "9:00" }, { "kind": "Beard", "name": "Dev", "time": "9:30" }, { "kind": "Taper", "name": "Sam", "time": "10:15" }, { "kind": "Fade", "name": "Luis", "time": "10:30" }, { "kind": "Taper", "name": "Owen", "time": "11:00" }, { "kind": "Shave", "name": "Andre", "time": "11:30" }, { "kind": "Fade", "name": "Chris", "time": "1:00" }], "layers": [], "motion": "full", "on": true, "scan": "Scan to get your booking page", "seconds": 11, "start": "", "tab": "Barber-OS", "tag": "Barber-OS", "title": "Online booking", "type": "bos", "url": "https://www.barber-os.com/", "world": ["#0f3d4e", "#0b2a36", "#06141c", "#0b2a36"] }], "photos": {} };
 const SHEETS = "https://docs.google.com/spreadsheets/d/";
 (() => {
@@ -3341,6 +3341,92 @@ class Loop {
   }
 }
 {
+  gsap.config({ force3D: true });
+  const glow = (t) => {
+    const e = t && t.length !== void 0 ? t[0] : t;
+    return e && e.parentNode && e.parentNode.classList && e.parentNode.classList.contains("wl");
+  };
+  const plain = (v) => {
+    if (!v || !("filter" in v)) return v;
+    v = { ...v };
+    delete v.filter;
+    return v;
+  };
+  for (const o of [gsap, gsap.core.Timeline.prototype]) {
+    const to = o.to, both = o.fromTo;
+    o.to = function(t, v, p) {
+      return to.call(this, glow(t) && v.repeat === -1 ? {} : t, plain(v), p);
+    };
+    o.fromTo = function(t, a, b, p) {
+      return both.call(this, t, plain(a), plain(b), p);
+    };
+  }
+  const shave = LAYOUT.shave.html;
+  LAYOUT.shave.html = (s) => {
+    let n = 0;
+    return shave(s).replace(/<i class="bit"><\/i>/g, (m) => ++n <= 22 ? m : "");
+  };
+  const race = LAYOUT.race.html;
+  LAYOUT.race.html = (s) => race(s).replace(/<div class="gleam".*?<\/i><\/div>/g, "");
+  const camo = LAYOUT.camo, html = camo.html, play = camo.play, sizes = {};
+  const size = (d) => {
+    if (!sizes[d]) {
+      const v = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", d);
+      v.append(p);
+      v.style.cssText = "position:absolute;visibility:hidden";
+      document.body.append(v);
+      const b = p.getBBox();
+      sizes[d] = [b.x, b.y, b.width, b.height].map(Math.round);
+      v.remove();
+    }
+    return sizes[d];
+  };
+  camo.html = (s) => html(s).replace(/<svg class="camo-art"[^>]*>(.*?)<\/svg>/, (_, all) => all.replace(/<path fill="([^"]+)" d="([^"]+)" data-x="([^"]+)" data-y="([^"]+)"\/>/g, (_2, c, d, x, y) => {
+    const [l, t, w, h] = size(d);
+    return `<svg class="blot" data-x="${x}" data-y="${y}" viewBox="${l} ${t} ${w} ${h}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"><path fill="${c}" d="${d}"/></svg>`;
+  }));
+  camo.play = (tl, $, el, s) => play(tl, (q) => $(q === ".camo-art path" ? ".blot" : q), el, s);
+  TV.Show.prototype.glass = () => {
+  };
+}
+const governor = {
+  level: 0,
+  fps: 0,
+  bad: 0,
+  off: false,
+  start() {
+    let a = 0, n = 0, t = 0;
+    const f = (now) => {
+      requestAnimationFrame(f);
+      const d = now - a;
+      a = now;
+      if (document.hidden || d > 1500) {
+        n = t = 0;
+        return;
+      }
+      n++;
+      t += d;
+      if (t > 4e3) {
+        this.fps = Math.round(n * 1e3 / t);
+        n = t = 0;
+        this.judge();
+      }
+    };
+    requestAnimationFrame(f);
+  },
+  judge() {
+    if (this.off) return;
+    if (this.level === 0 && this.fps < 50 && ++this.bad > 1) {
+      this.level = 1;
+      this.bad = 0;
+      gsap.ticker.fps(30);
+    } else if (this.level === 1 && this.fps < 20 && ++this.bad > 2) this.level = 2;
+    else if (this.fps >= 50 || this.level === 1 && this.fps >= 20) this.bad = 0;
+    this.tell && this.tell();
+  }
+};
+{
   let use2 = function(doc) {
     live = doc;
     cache.set(doc);
@@ -3356,9 +3442,6 @@ class Loop {
   };
   var use = use2;
   const $ = (q) => document.querySelector(q), EVERY = 8e3, HOLD = 5;
-  const slowTV = /Tizen|Web0S|webOS|SMART-?TV|SmartTV|BRAVIA|AFT|CrKey|Android TV|GoogleTV|HbbTV|VIDAA|Roku/i.test(navigator.userAgent);
-  if (slowTV) TV.Show.prototype.glass = () => {
-  };
   const photos = /* @__PURE__ */ new Map();
   window.blobURL = (id) => photos.get(id) || "";
   const cache = { get() {
@@ -3395,7 +3478,7 @@ class Loop {
     for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
     photos.set(id, URL.createObjectURL(new Blob([b], { type: /^image\/(webp|png|jpeg)$/.test(type) ? type : "image/webp" })));
   }
-  const list = () => live.slides.map((s) => ({ ...cleanSlide(s), id: String(s.id) })).filter((s) => status(s) === "on");
+  const list = () => live.slides.map((s) => ({ ...cleanSlide(s), id: String(s.id), ...governor.level > 1 ? { motion: "calm" } : {} })).filter((s) => status(s) === "on");
   async function look() {
     const [at2, ...p] = await row("Live", 1);
     if (!at2 || live && String(live.at) === at2) return;
@@ -3468,6 +3551,7 @@ class Loop {
     }
   });
   (async () => {
+    governor.tell = () => $("#speed").textContent = `${governor.fps} fps${["", ", steady 30", ", fades only"][governor.level]}`;
     stir();
     awake();
     await TV.fonts();
@@ -3480,6 +3564,7 @@ class Loop {
       const c = cache.get();
       use2(c && Array.isArray(c.slides) ? c : FIRST);
     }
+    governor.start();
     setTimeout(watch, EVERY);
     setInterval(renew, 3e5);
   })();
